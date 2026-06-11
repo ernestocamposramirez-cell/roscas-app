@@ -1,0 +1,19 @@
+[build]
+  command   = "npm run build"
+  publish   = "dist"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# SPA: redirigir todo al index para que React maneje las rutas
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
